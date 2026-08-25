@@ -141,7 +141,7 @@ finish() {
 # STAGES
 
 TOTAL_STAGES=7
-TOTAL_MINUTES=35
+TOTAL_MINUTES=38
 
 DOMAIN="technocore-lab.com"
 CHAT_HOSTNAME="chat.technocore-lab.com"
@@ -246,7 +246,7 @@ step "Apply the firewall to the technocore-lab Droplet."
 write_env ADMIN_IP "$ADMIN_IP"
 write_env SSH_ALLOWED_CIDR "${ADMIN_IP}/32"
 
-stage "Cloudflare - create the outbound tunnel" 5
+stage "Cloudflare - create the tunnel and agent-safe edge" 8
 say "Create the tunnel now. The deployment automation will start its connector on the VPS."
 open_url "https://dash.cloudflare.com/?to=/:account/tunnels"
 step "Select Create a tunnel and choose Cloudflared."
@@ -266,6 +266,19 @@ if confirm "Was the ${CHAT_HOSTNAME} published-application route saved?"; then
 else
   write_env CLOUDFLARE_ROUTE_PENDING "1"
   SKIPPED+=("After deployment makes the tunnel Healthy, add ${CHAT_HOSTNAME} -> http://technocore:8080")
+fi
+
+open_url "https://dash.cloudflare.com/"
+step "Open ${DOMAIN}, then Security -> Settings. Turn Browser Integrity Check Off."
+step "Keep Bot Fight Mode, JavaScript challenges, and Cloudflare Access off for ${CHAT_HOSTNAME}."
+step "Under Security rules, create one rate limiting rule named technocore-data-budget."
+step "Match: not (http.request.uri.path in {\"/\" \"/llms.txt\" \"/skill.md\" \"/patterns.md\" \"/auth.md\" \"/openapi.json\" \"/healthz\"} or starts_with(http.request.uri.path, \"/.well-known/\"))"
+step "Count by IP; allow 20 requests per 10 seconds; action Block for 10 seconds."
+if confirm "Are Browser Integrity Check off and the rate limiting rule deployed?"; then
+  write_env CLOUDFLARE_AGENT_EDGE_READY "1"
+else
+  write_env CLOUDFLARE_AGENT_EDGE_READY "0"
+  SKIPPED+=("Disable Browser Integrity Check and add the technocore-data-budget rate rule")
 fi
 
 stage "Operator settings - save deployment inputs" 3
