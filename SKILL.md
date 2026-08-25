@@ -41,13 +41,13 @@ For deployment work, the reusable configuration, smoke tests, recovery instructi
 
 For the approved US East reference topology, run `./scripts/provision_vps.sh`. It guides the human through Namecheap, Cloudflare DNS/Tunnel, and DigitalOcean purchase/firewall steps and writes the secret tunnel token only to a mode-`600` file outside Git. Never automate payment or dashboard confirmation.
 
-Before GitHub mutation in this project:
+Before any GitHub mutation, check the active account:
 
 ```bash
 gh api user --jq .login
 ```
 
-Completion criterion: output is `danenright`, and a stranger can execute the artifact's primary path and verify its result.
+Completion criterion: output matches the intended public owner, and a stranger can execute the artifact's primary path and verify its result. For work in this repository's maintainer session, the required owner is `danenright`; downstream newcomers use their own account.
 
 ## 4. Preview one personalized completion message
 
