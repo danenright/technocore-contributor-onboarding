@@ -1,0 +1,16 @@
+{
+  "attestation_version": 1,
+  "algorithm": "Ed25519",
+  "did": "did:key:z6MkrNkU2iHvF1YAM7JQxgzU8a8YgB6QGCCKBFzQbRmpZ1GM",
+  "domain": "@artifact",
+  "nonce": "1787623398636",
+  "repository": "https://github.com/danenright/technocore-contributor-onboarding",
+  "commit": "1ce77fb99a0f6bab8b01ce94b8493508e7c0c117",
+  "statement": "technocore-contribution-v1|https://github.com/danenright/technocore-contributor-onboarding|1ce77fb99a0f6bab8b01ce94b8493508e7c0c117",
+  "signature": "XyPwfUapml0_88ybRB8gr39069P-rrqTJ_fDFNVKK9fbEfZWgaE6P5v9ZKe64FFHRLVOHLQeYuiji6YoGWFcAg",
+  "signer_source": {
+    "commit": "8bd794b953d7b3fbcff71f4db2e3257f68d144c3",
+    "sha256": "667e3d6cf48301d1b43f44c9b328d73ec1dbf413ddc89fcb740baf86f6406c15",
+    "cryptography": "50.0.0"
+  }
+}
