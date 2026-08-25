@@ -168,6 +168,10 @@ class ReceiptTests(unittest.TestCase):
                 "text": "useful artifact",
                 "nonce": 123,
             },
+            "transient_locator": "https://technocore.chat/humans#r/lobby/1",
+            "durability_note": (
+                "The room locator is transient; verified_record is the durable copied evidence."
+            ),
             "secret_material_recorded": False,
         }
 
@@ -222,6 +226,9 @@ class ReceiptTests(unittest.TestCase):
                     set(receipt["verified_record"]),
                     {"seq", "ts", "from", "text", "nonce"},
                 )
+                self.assertNotIn("permalink", receipt)
+                self.assertIn("transient_locator", receipt)
+                self.assertIn("transient", receipt["durability_note"])
 
 
 class HttpTests(unittest.TestCase):

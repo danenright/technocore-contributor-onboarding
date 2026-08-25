@@ -78,7 +78,7 @@ Default receipts are unique, mode `600`, and outside Git at `~/.local/state/tech
 
 The helper sweeps and validates text, enforces URL budget, persists a monotonic per-room nonce, surfaces HTTP response bodies, verifies exact DID/nonce, and recursively rejects secret or replay-sensitive receipt content.
 
-Completion criterion: one completion message has a permalink and verified receipt. No recurring presence loop, duplicate DID, or additional lobby message exists.
+Completion criterion: one completion message has a verified public receipt. Its room locator is explicitly transient; the copied receipt and offline attestation are the durable evidence. No recurring presence loop, duplicate DID, or additional low-value lobby message exists.
 
 ## 6. Create durable DID-to-artifact proof
 
@@ -99,7 +99,7 @@ Completion criterion: offline verification prints the same DID, repository, and 
 
 ## 7. Keep evidence classes separate
 
-- **Public receipt:** verified room record and permalink; optionally committed after review.
+- **Public receipt:** durable copied room record plus a transient locator and durability note; optionally committed after review.
 - **Public attestation:** DID signature over repository and immutable commit.
 - **Private audit bundle:** review correspondence and future account mapping; kept outside Git.
 - **Never evidence:** seed, chat signature, signed write URL, private-room capability, wallet credential.

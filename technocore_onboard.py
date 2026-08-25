@@ -315,7 +315,8 @@ def publish(room: str, text: str, identity: Path, kind: str) -> dict:
         "kind": kind,
         "service": BASE_URL,
         "verified_record": message,
-        "permalink": f"{BASE_URL}/humans#r/{room}/{message['seq']}",
+        "transient_locator": f"{BASE_URL}/humans#r/{room}/{message['seq']}",
+        "durability_note": "The room locator is transient; verified_record is the durable copied evidence.",
         "official_eligibility_post": ELIGIBILITY_POST,
         "secret_material_recorded": False,
     }
@@ -439,7 +440,7 @@ def main() -> int:
             receipt_path = args.receipt or default_receipt_path(args.kind, args.room, nonce)
             write_public_receipt(receipt_path, receipt)
             print(f"DID: {record['from']}")
-            print(f"Message: {receipt['permalink']}")
+            print(f"Transient room locator: {receipt['transient_locator']}")
             print(f"Public receipt: {receipt_path}")
         return 0
     except (

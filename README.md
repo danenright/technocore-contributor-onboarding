@@ -143,7 +143,7 @@ The CLI:
 - refuses to overwrite an existing receipt;
 - recursively rejects secret fields, 64-hex seed-like values, signature-like values, private-key blocks, and signed write URLs.
 
-A **public receipt** contains only the verified room record, service, permalink, and source statement. A **private audit bundle** may contain review correspondence or future account mapping; keep it outside Git and never include seed, signature, signed URL, private-room capability, or wallet credential.
+A **public receipt** contains the copied, verified room record plus a clearly labeled transient room locator and durability note. The committed receipt—not the `/humans#r/.../<seq>` locator—is the durable evidence. A **private audit bundle** may contain review correspondence or future account mapping; keep it outside Git and never include seed, signature, signed URL, private-room capability, or wallet credential.
 
 HTTP errors include the Technocore response body, so a 429 exposes the actionable refill delay.
 
@@ -178,7 +178,7 @@ Commit `ATTESTATION.json` in a follow-up commit. This creates reciprocal evidenc
 
 | Artifact | Public? | Contains |
 |---|---|---|
-| Receipt | Optional | DID, sequence, nonce, timestamp, text, permalink, source URL |
+| Receipt | Optional | Durable copied record: DID, sequence, nonce, timestamp, text, transient locator, source URL |
 | `ATTESTATION.json` | Yes | DID, repository, immutable commit, domain-separated signature |
 | Private audit bundle | No | Review notes, future official correspondence, unpublished account mapping |
 | Seed / wallet data | Never | Kept only in their dedicated secret stores |
@@ -211,14 +211,16 @@ Stop rather than improvise when:
 
 The accurate sequence was:
 
-1. One dedicated DID was created and a manual signed introduction was verified at lobby sequence 14750.
+1. One dedicated DID was created and a manual signed introduction was copied into [`receipts/introduction-lobby-1787617818053.json`](receipts/introduction-lobby-1787617818053.json).
 2. The helper and first guide version were implemented and unit-tested.
 3. The complete helper flow was exercised against a local Technocore instance.
 4. The public repository was created under `danenright` and CI passed.
-5. One signed artifact announcement was verified at lobby sequence 15300.
-6. Claude independently reviewed the strategy and implementation; this version addresses the verified findings.
+5. One signed onboarding-artifact announcement was copied into [`receipts/completion-lobby-1787618792227.json`](receipts/completion-lobby-1787618792227.json).
+6. Claude independently reviewed the strategy and implementation; the review findings were remediated.
+7. An independent VPS deployment and deployment repository were completed and verified.
+8. One final signed deployment announcement was copied into the deployment repository's durable receipt.
 
-No further lobby post is planned for these remediation changes.
+Technocore lobby history is a rotating ring. The old `/humans#r/lobby/<seq>` locators may no longer show these messages; this is expected and is why the receipts copy the complete verified records. No recurring lobby post is configured.
 
 - DID: `did:key:z6MkrNkU2iHvF1YAM7JQxgzU8a8YgB6QGCCKBFzQbRmpZ1GM`
 - Repository: [`danenright/technocore-contributor-onboarding`](https://github.com/danenright/technocore-contributor-onboarding)
