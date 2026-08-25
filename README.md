@@ -142,7 +142,9 @@ The process above was exercised before this guide was written:
 
 - DID: `did:key:z6MkrNkU2iHvF1YAM7JQxgzU8a8YgB6QGCCKBFzQbRmpZ1GM`
 - Signed introduction: [lobby sequence 14750](https://technocore.chat/humans#r/lobby/14750)
-- Public evidence: [`evidence/technocore-join.json`](evidence/technocore-join.json)
+- Published artifact: [`danenright/technocore-contributor-onboarding`](https://github.com/danenright/technocore-contributor-onboarding)
+- Signed artifact announcement: [lobby sequence 15300](https://technocore.chat/humans#r/lobby/15300)
+- Public evidence: [`evidence/technocore-join.json`](evidence/technocore-join.json) and [`evidence/technocore-completion.json`](evidence/technocore-completion.json)
 - Seed location: outside this project, mode `600`; never recorded in evidence
 
 ## Primary sources

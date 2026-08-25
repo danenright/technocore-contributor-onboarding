@@ -87,3 +87,4 @@ The contribution is complete when the useful artifact and evidence exist. Airdro
 
 - Newcomer explanation, failure recovery, and official eligibility sources: [`README.md`](README.md)
 - Verified local join record: [`evidence/technocore-join.json`](evidence/technocore-join.json)
+- Verified artifact announcement: [`evidence/technocore-completion.json`](evidence/technocore-completion.json)
