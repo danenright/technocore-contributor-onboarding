@@ -36,6 +36,16 @@ A deployment becomes a plausible contribution when it produces reusable agent-fa
 
 The artifact is the contribution; uptime is supporting evidence. Keep deployment configuration operator-owned: upstream intentionally removed its operator-specific deployment files. Ask upstream only whether it would link a proven external guide, not whether those files should be restored.
 
+### Provisioning the reference VPS
+
+The repeatable human-only setup wizard covers Namecheap registration, Cloudflare DNS delegation, a US East DigitalOcean Droplet and firewall, an outbound-only Cloudflare Tunnel, private local secret storage, and billing controls:
+
+```bash
+./scripts/provision_vps.sh
+```
+
+It opens each dashboard and waits for the human to complete purchases or account actions. Captured values are written outside Git to `~/.config/technocore-deploy/provision.env` with mode `600`. It does not deploy the service, connect a wallet, or post to Technocore; those inputs hand off to the later automated Compose deployment.
+
 ## Prerequisites
 
 - Python 3.11 or newer

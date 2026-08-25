@@ -39,6 +39,8 @@ Choose one artifact with durable public authorship:
 
 For deployment work, the reusable configuration, smoke tests, recovery instructions, and newcomer path are the contribution. A silent VPS is not evidence of usefulness.
 
+For the approved US East reference topology, run `./scripts/provision_vps.sh`. It guides the human through Namecheap, Cloudflare DNS/Tunnel, and DigitalOcean purchase/firewall steps and writes the secret tunnel token only to a mode-`600` file outside Git. Never automate payment or dashboard confirmation.
+
 Before GitHub mutation in this project:
 
 ```bash

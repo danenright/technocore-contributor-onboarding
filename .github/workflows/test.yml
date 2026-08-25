@@ -26,5 +26,6 @@ jobs:
         run: |
           python -m py_compile technocore_onboard.py verify_attestation.py
           python -m unittest discover -s tests -v
+          bash -n scripts/provision_vps.sh
       - name: Verify durable DID binding
         run: python verify_attestation.py ATTESTATION.json
